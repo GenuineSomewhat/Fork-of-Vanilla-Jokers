@@ -1,0 +1,9 @@
+{
+    "id": "vanilla_jokers",
+    "name": "Vanilla Jokers",
+    "author": "Qdawg516",
+    "description": "Adds extra custom jokers to the game.",
+    "version": "1.0.0",
+    "prefix": "vj",
+    "main_file": "main.lua"
+}
