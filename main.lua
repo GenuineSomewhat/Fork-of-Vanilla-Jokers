@@ -31,6 +31,7 @@ SMODS.Atlas {
     cost = 0,                    
     blueprint_compat = true,
     allow_duplicates,      
+    discovered = true,
 
     loc_vars = function(self, info_queue, card)
     return { vars = { card.ability.extra.x_mult } }
@@ -68,7 +69,7 @@ end
     discovered = true,
     cost = 0,
      use = function(self, card, area, copier)
-            local card = create_card('Joker', G.Jokers, nil, nil, nil, nil, nil, 'Template_Joker_Xmult')
+            local card = create_card('Joker', G.Jokers, nil, nil, nil, nil, 'Template_Joker_Xmult')
             card:add_to_deck()
             G.jokers:emplace(card)
      end
