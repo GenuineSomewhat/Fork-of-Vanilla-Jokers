@@ -7,9 +7,13 @@ Download the zip file from the latest release. Unzip this and place this in your
 REQUIREMENTS: Latest version of Steammodded, Latest version of Lovely Injector.
 
 Credits:
+
 Development and Code: Qdawg516
+
 Art: Isheronio, Genuine Somewhat
+
 Concepting: Isheronio, Genuine Somewhat, Bubba Wubba
+
 If you would like to join the dev team you may contact me, and we are looking for responses.
 
 This project is open source and does not contain any sort of virus or malware. This mod is intended to stay free and open source forever.
