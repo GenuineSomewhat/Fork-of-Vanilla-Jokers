@@ -1,4 +1,4 @@
-Please do not copy, sell, or modify this mod without permissiom.
+Please do not copy, sell, or modify this mod without permission.
 This mod is currently in beta. Expect crashes, bugs, preformance issues, and a lack of jokers.
 Development on this mod is slow as we have a small team. Don't expect frequent updates.
 
