@@ -15,7 +15,7 @@ SMODS.Atlas {
     py = 95 
 }
 
-    SMODS.Joker {
+SMODS.Joker {
     key = 'Template_Joker_Xmult',
     atlas = 'vj_atlas',
     pos = { x = 0, y = 0 },
@@ -30,14 +30,13 @@ SMODS.Atlas {
     rarity = 4,                    
     cost = 0,                    
     blueprint_compat = true,
-    allow_duplicates,      
+    allow_duplicates = true,
     discovered = true,
 
     loc_vars = function(self, info_queue, card)
     return { vars = { card.ability.extra.x_mult } }
-end,
-
-calculate = function(self, card, context)
+    end,
+    calculate = function(self, card, context)
     if context.joker_main then
             return {
                 message = 'X' .. card.ability.extra.x_mult,
@@ -77,6 +76,7 @@ end
 
 ---- END OF XMULT TAROT ----
 
+---- STREAMER JOKER ----
 SMODS.Atlas {
     key = 'vj_stream',
     path =  "vj_stream.png",
@@ -134,3 +134,4 @@ SMODS.Joker {
     
 
 }
+---- END OF STREAMER JOKER ----
