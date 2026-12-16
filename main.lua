@@ -92,8 +92,8 @@ SMODS.Joker {
         name = 'Streamer Joker',
         text = {
             'Earns {C:mult}mult{} for each second spent {C:attention}in the scoring period.{}',
-            '{C:grey}Scales with game speed{}',
-            'Earns {C:mult}more mult{} if you own both {C:attention}Photoprint{} and {C:attention}Hanging Chad{}.'
+            '{C:a8a8a8}Scales with game speed{}',
+            'Earns {C:mult}more mult{} if you own both {C:attention}Photograph{} and {C:attention}Hanging Chad{}.'
         }
     },
     config = {
@@ -118,7 +118,8 @@ SMODS.Joker {
             card.ability.extra.scoring_time = love.timer.getTime()
         end
         if context.final_scoring_step then
-            card.ability.extra.scoring_time = math.floor(love.timer.getTime() - card.ability.extra.scoring_time) * G.SETTINGS.GAMESPEED
+            print(love.timer.getTime() - card.ability.extra.scoring_time)
+            card.ability.extra.scoring_time = math.max(1, math.floor(love.timer.getTime() - card.ability.extra.scoring_time) * G.SETTINGS.GAMESPEED)
             if next(SMODS.find_card('j_photograph')) and next(SMODS.find_card('j_hanging_chad')) then
                 return {mult = card.ability.extra.scoring_time, 
                 extra = {
