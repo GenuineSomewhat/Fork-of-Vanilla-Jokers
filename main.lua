@@ -95,7 +95,41 @@ SMODS.Joker {
             '{C:grey}Scales with game speed{}',
             'Earns {C:mult}more mult{} if you own both {C:attention}Photoprint{} and {C:attention}Hanging Chad{}.'
         }
+    },
+    config = {
+        extra = {
+            scoring_time = 0,
+            photochad_mult = 4,
+            photochad_message = '> Looks Inside',
+            }
+    },
+    rarity = 3,
+    cost = 7,
+    blueprint_compat = true,
+    allow_duplicates = true,      
+    discovered = true,
     
-        
-    }
+    loc_vars = function(self, info_queue, card)
+        return { vars = { card.ability.extra.scoring_time, card.ability.extra.photochad_mult } }
+    end,
+
+    calculate = function(self, card, context)
+        if context.before then
+            card.ability.extra.scoring_time = love.timer.getTime()
+        end
+        if context.final_scoring_step then
+            card.ability.extra.scoring_time = math.floor(love.timer.getTime() - card.ability.extra.scoring_time) * G.SETTINGS.GAMESPEED
+            if next(SMODS.find_card('j_photograph')) and next(SMODS.find_card('j_hanging_chad')) then
+                return {mult = card.ability.extra.scoring_time, 
+                extra = {
+                    mult = card.ability.extra.photochad_mult,
+                    extra = { message = card.ability.extra.photochad_message },
+                }}
+            end
+
+            return {mult = card.ability.extra.scoring_time}
+        end
+    end
+    
+
 }
