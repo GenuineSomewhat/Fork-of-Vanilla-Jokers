@@ -74,3 +74,28 @@ end
             G.jokers:emplace(card)
      end
     }
+
+---- END OF XMULT TAROT ----
+
+SMODS.Atlas {
+    key = 'vj_stream',
+    path =  "vj_stream.png",
+    px = 71,
+    py = 95
+}
+
+SMODS.Joker {
+    key = 'streamer',
+    atlas = 'vj_stream',
+    pos = { x = 0, y = 0 },
+    loc_txt = {
+        name = 'Streamer Joker',
+        text = {
+            'Earns {C:mult}mult{} for each second spent {C:attention}in the scoring period.{}',
+            '{C:grey}Scales with game speed{}',
+            'Earns {C:mult}more mult{} if you own both {C:attention}Photoprint{} and {C:attention}Hanging Chad{}.'
+        }
+    
+        
+    }
+}
