@@ -10,7 +10,7 @@ REQUIREMENTS: Latest version of Steammodded, Latest version of Lovely Injector.
 
 Credits:
 
-Development and Code: Qdawg516
+Development and Code: Qdawg516, Genuine Somewhat
 
 Art: Isheronio, Genuine Somewhat
 
