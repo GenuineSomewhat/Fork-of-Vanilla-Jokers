@@ -42,8 +42,8 @@ SMODS.Joker {
                 message = 'X' .. card.ability.extra.x_mult,
                 Xmult_mod = card.ability.extra.x_mult
             }
+        end
     end
-end
 }
 
 ---- END OF XMULT JOKER ----
