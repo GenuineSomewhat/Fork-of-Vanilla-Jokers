@@ -1,0 +1,14 @@
+{
+ "id": "vanilla_jokers",
+ "name": "Vanilla Jokers",
+ "display_name": "Vanilla Jokers",
+ "author": ["Qdawg516, Genuine Somewhat"],
+ "description": "Adds extra custom jokers to the game.",
+ "prefix": "vj",
+ "main_file": "main.lua",
+ "priority": 0,
+ "badge_colour": "345eeb",
+ "badge_text_colour": "fcc995",
+ "version": "0.1.0",
+ "dependencies": []
+}

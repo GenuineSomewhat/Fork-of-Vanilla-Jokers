@@ -1,10 +1,9 @@
---- STEAMODDED HEADER
---- MOD_NAME: Vanilla Jokers
---- MOD_ID: Vanilla_Jokers
---- MOD_AUTHOR: [Qdawg516]
---- MOD_DESCRIPTION: Adds extra custom jokers to the game.
---- PREFIX: vj
-
+SMODS.Atlas({
+	key = "modicon",
+	path = "vj_modicon.png",
+	px = 32,
+	py = 32
+})
 
 ---- XMULT JOKER ----
 
