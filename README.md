@@ -10,15 +10,13 @@ REQUIREMENTS: Latest version of Steammodded, Latest version of Lovely Injector.
 
 Credits:
 
-Development and Code: Qdawg516, Genuine Somewhat
+Original Mod: Qdawg516
 
-Art: Isheronio, Genuine Somewhat
+Development and Code: Genuine Somewhat
 
-Concepting: Isheronio, Genuine Somewhat, Bubba Wubba
+Art: Genuine Somewhat
 
-If you would like to join the dev team you may contact me, and we are looking for responses.
-
-
+Concepting: Genuine Somewhat
 
 This project is open source and does not contain any sort of virus or malware. This mod is intended to stay free and open source forever.
 If you believe you have found malicous code in this repository, or have paid money for this mod, please report this. 
