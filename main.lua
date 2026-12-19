@@ -260,6 +260,7 @@ SMODS.Joker {
         }
     },
     rarity = 4,
+    cost = 20,
     blueprint_compat = true,
     allow_duplicates = true,
     eternal_compat = true,
