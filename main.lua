@@ -23,7 +23,7 @@ SMODS.ConsumableType {
     loc_txt = {
         name = "Punchcard",
         collection = "Punchcards",
-        undiscorvered = {
+        undiscovered = {
             name = "Unread Punchcard",
             text = {
                 "Discover this card by buying it in the shop."

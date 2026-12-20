@@ -23,9 +23,9 @@ SMODS.Booster {
     draw_hand = true,
 
     discovered = true,
+    default = "c_vj_helperfriend",
     create_card = function(self, card, i)
         return SMODS.create_card({
-            key = "c_vj_helperfriend",
             set = 'punch',
             area = G.pack_cards,
             skip_materialize = true,
