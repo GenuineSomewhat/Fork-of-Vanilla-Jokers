@@ -18,8 +18,8 @@ end
 
 SMODS.ConsumableType {
     key = "punch",
-    primary_color = HEX("ffd89e"),
-    secondary_color = HEX("fa9d29"),
+    primary_colour = HEX("ffd89e"),
+    secondary_colour = HEX("fa9d29"),
     loc_txt = {
         name = "Punchcard",
         collection = "Punchcards",
@@ -39,4 +39,6 @@ SMODS.ConsumableType {
 
 load_folder("objects/jokers")
 load_folder("objects/consumables")
+load_folder("objects/seals")
+load_folder("objects/packs")
 
