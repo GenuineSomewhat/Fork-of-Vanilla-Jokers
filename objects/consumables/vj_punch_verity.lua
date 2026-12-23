@@ -22,7 +22,6 @@ SMODS.Consumable {
 
         }
     },
-    discovered = true,
 
     use = function(self, card, area, copier)
         for _, target in ipairs(G.hand.highlighted) do

@@ -28,9 +28,11 @@ local blue_stop = SMODS.Joker {
 
         }
     },
-
+    
+    rarity = 3,
+    cost = 10,
     blueprint_compatable = false,
-    discovered = true
+    allow_duplicates = true,
 
 
 }
