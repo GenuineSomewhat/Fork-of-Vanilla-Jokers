@@ -1,0 +1,70 @@
+[manifest]
+version = "1.0.0"
+priority = 0
+
+[[patches]]
+[patches.pattern]
+target = "functions/UI_definitions.lua"
+pattern = "card_type = (debuffed and AUT.card_type ~= 'Enhanced') and localize('k_debuffed') or card_type"
+position = "after"
+match_indent = true
+payload = '''
+if card.debuff and card.ability.debuff_sources and card.ability.debuff_sources.vj_bluestop then
+    card_type = 'Stopped'
+    card_type_color = HEX('008BE3')
+end
+'''
+
+[[patches]]
+[patches.pattern]
+target = "card.lua"
+pattern = '''
+if self.ability.name == "Blueprint" then
+            local other_joker = nil
+'''
+position = "after"
+match_indent = true
+payload = '''
+if not self.ability.vj_extend_lr and (self.ability.vj_extend_l or self.ability.vj_extend_rm) then
+    local targets = VJ.get_blueprint_like_targets(self, 'right')
+    local effect = targets[1] and SMODS.blueprint_effect(self, targets[1], context)
+    if effect then effect.colour = G.C.BLUE end
+    return effect
+end
+
+if self.ability.vj_extend_lr and (context.joker_main or (context.individual and context.cardarea == G.play)) then
+    local targets = VJ.get_blueprint_like_targets(self, 'right')
+    local result
+    local last
+
+    for _, target in ipairs(targets) do
+        local effect = SMODS.blueprint_effect(self, target, context)
+        if effect then
+            effect.colour = G.C.BLUE
+
+            local announcement = {
+                message = localize {
+                    type = 'name_text',
+                    set = 'Joker',
+                    key = target.config.center.key
+            },
+            message_card = context.blueprint_card or self,
+            colour = G.C.BLUE,
+            extra = effect
+            }
+
+            if not result then
+                result = announcement
+            else
+                last.extra = announcement
+            end
+            last = effect
+            while last.extra do
+                last = last.extra
+            end
+        end
+    end
+    return result
+end
+'''
+    

@@ -37,6 +37,67 @@ SMODS.ConsumableType {
 
 }
 
+VJ = VJ or {}
+
+VJ.blueprint_like = {
+    j_blueprint = true,
+    j_vj_bluestop = true
+}
+
+VJ.is_blueprint_like = function(card)
+    local center = card and card.config and card.config.center
+    return center ~= nil and VJ.blueprint_like[center.key] == true
+end
+
+VJ.get_joker_targets = function(card, dir)
+    local targets = {}
+    if not G.jokers then return targets end
+    local cards = G.jokers.cards
+
+    for i, joker in ipairs(cards) do
+        if joker == card then
+            local function add_target(target)
+                if target and target ~= card then
+                    targets[#targets +1] = target
+                end
+            end
+
+            if dir == 'left' then
+                add_target(cards[i - 1])
+            elseif dir == 'right' then
+                add_target(cards[i + 1])
+                elseif dir == 'both' then
+                    add_target(cards[i - 1])
+                    add_target(cards[i + 1])
+                elseif dir == 'rightmost' then
+                    add_target(cards[#cards])
+                else
+                    error('Unknown Joker target direction: ' .. tostring(dir))
+            end
+
+            break
+        end
+    end
+    return targets
+end
+
+VJ.apply_joker_seal = function(target, new_seal)
+    local seals = {
+        'vj_extend_lr',
+        'vj_extend_l',
+        'vj_extend_rm'
+    }
+
+    target:add_sticker(new_seal, true)
+    assert(target.ability[new_seal], 'Failed to apply joker seal: ' .. new_seal)
+
+    for _, seal in ipairs(seals) do
+        if seal ~= new_seal and target.ability[seal] then
+            target:remove_sticker(seal)
+        end
+    end
+end
+
 load_folder("objects/jokers")
 load_folder("objects/consumables")
 load_folder("objects/seals")
