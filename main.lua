@@ -102,4 +102,4 @@ load_folder("objects/jokers")
 load_folder("objects/consumables")
 load_folder("objects/seals")
 load_folder("objects/packs")
-
+load_folder("objects/decks")
