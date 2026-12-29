@@ -13,7 +13,7 @@ SMODS.Consumable {
     loc_txt = {
         name = "helperfriend.f",
         text = {
-            'Add an {C:attention}AI Generated Seal{} to {C:attention}2{} of your cards.'
+            'Add a {C:attention}JI Generated Seal{} to {C:attention}2{} of your cards.'
         }
     },
     config = {

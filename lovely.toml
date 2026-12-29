@@ -67,4 +67,13 @@ if self.ability.vj_extend_lr and (context.joker_main or (context.individual and 
     return result
 end
 '''
-    
+
+[[patches]]
+[patches.pattern]
+target = "functions/button_callbacks.lua"
+pattern = "card.playing_card = G.playing_card"
+position = "after"
+match_indent = true
+payload = '''
+VJ.shrink_wee_card(c1)
+'''

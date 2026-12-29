@@ -14,7 +14,7 @@ Original Mod: Qdawg516
 
 Development and Code: Genuine Somewhat
 
-Art: Genuine Somewhat
+Art: Genuine Somewhat, The Left Kidney
 
 Concepting: Genuine Somewhat
 

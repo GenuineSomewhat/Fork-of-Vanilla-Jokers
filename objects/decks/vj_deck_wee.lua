@@ -59,19 +59,26 @@ end
 
 local original_card_load = Card.load
 
-function Card:load(card_table)
-    original_card_load(self, card_table)
+function VJ.shrink_wee_card(card)
+    if not (G.GAME and G.GAME.vj_small_playing_cards and card.playing_card) then
+        return
+    end
 
-    if G.GAME and G.GAME.vj_small_playing_cards and self.playing_card then
-        local w, h = G.CARD_W * 0.7, G.CARD_H * 0.7
-        self.T.w, self.T.h = w, h
-        self:hard_set_VT()
+    local w, h = G.CARD_W * 0.7, G.CARD_H * 0.7
+    card.T.w, card.T.h = w, h
+    card:hard_set_VT()
 
-        for _, name in ipairs({"front", "center", "back"}) do
-            local sprite = self.children[name]
-            if sprite then
-                sprite.T.w, sprite.T.h = w, h
-            end
+    for _, name in ipairs({"front", "center", "back"}) do
+        local sprite = card.children[name]
+        if sprite then
+            sprite.T.w, sprite.T.h = w, h
         end
     end
+end
+
+local original_card_load = Card.load
+
+function Card:load(card_table)
+    original_card_load(self, card_table)
+    VJ.shrink_wee_card(self)
 end
