@@ -120,8 +120,8 @@ SMODS.Joker {
         text = {
             'Earns {C:mult}+1 Mult{} for each second spent {C:attention}in the scoring period.{}',
             '{C:disabled}Scales with game speed{}',
-            'Earns {C:mult}+4 Mult{} if you own both {C:attention,T:j_photograph}Photograph{}',
-            'and{C:attention,T:j_hanging_chad}Hanging Chad{}.'
+            'Earns {C:mult}+4 Mult{} if you own both {C:attention}Photograph{}',
+            'and {C:attention}Hanging Chad{}.'
         }
     },
     config = {
@@ -139,6 +139,7 @@ SMODS.Joker {
     cost = 7,
     blueprint_compat = true,
     allow_duplicates = true,
+    discovered = true,
     
     loc_vars = function(self, info_queue, card)
         return { vars = { card.ability.extra.scoring_time, card.ability.extra.photochad_mult } }
