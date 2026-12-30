@@ -112,15 +112,16 @@ SMODS.Atlas {
 }
 
 SMODS.Joker {
-    key = 'streamer',
+    key = 'Streamer',
     atlas = 'vj_stream',
     pos = { x = 0, y = 0 },
     loc_txt = {
-        name = 'Streamer Joker',
+        name = 'Streamer',
         text = {
-            'Earns {C:mult}mult{} for each second spent {C:attention}in the scoring period.{}',
-            '{C:a8a8a8}Scales with game speed{}',
-            'Earns {C:mult}more mult{} if you own both {C:attention}Photograph{} and {C:attention}Hanging Chad{}.'
+            'Earns {C:mult}+1 Mult{} for each second spent {C:attention}in the scoring period.{}',
+            '{C:disabled}Scales with game speed{}',
+            'Earns {C:mult}+4 Mult{} if you own both {C:attention,T:j_photograph}Photograph{}',
+            'and{C:attention,T:j_hanging_chad}Hanging Chad{}.'
         }
     },
     config = {
